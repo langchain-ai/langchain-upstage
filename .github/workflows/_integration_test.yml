@@ -22,6 +22,10 @@ env:
 
 jobs:
   build:
+    permissions:
+      contents: read
+      # Keyless Google sign-in (oss-integration-tests).
+      id-token: write
     defaults:
       run:
         working-directory: ${{ inputs.working-directory }}
@@ -56,7 +60,9 @@ jobs:
         id: 'auth'
         uses: google-github-actions/auth@v2
         with:
-          credentials_json: '${{ secrets.GOOGLE_CREDENTIALS }}'
+          workload_identity_provider: projects/1068204886355/locations/global/workloadIdentityPools/github-actions/providers/github-oidc
+          service_account: oss-integration-tests@langchain-test-387119.iam.gserviceaccount.com
+          project_id: langchain-test-387119
 
       - name: Run integration tests
         shell: bash

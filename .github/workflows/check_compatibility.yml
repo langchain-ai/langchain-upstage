@@ -38,6 +38,10 @@ jobs:
       working-directory: ${{ github.event.inputs.working-directory || 'libs/upstage' }}
 
   integration_test:
+    permissions:
+      contents: read
+      # Keyless Google sign-in (oss-integration-tests).
+      id-token: write
     name: integration test
     needs: [build]
     uses: ./.github/workflows/_integration_test.yml
